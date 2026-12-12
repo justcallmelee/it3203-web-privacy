@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
-  IT 3203 Class Project - Milestone #2
+  IT 3203 Class Project - Milestones #2 and #3
   Page: Quiz - ten-question self-assessment on Web 3.0 and digital privacy
   Question types: fill-in-the-blank (text inputs), multiple choice with one
   answer (radio buttons and a select list), and multi-selection (checkboxes).
-  All quiz behavior (timer, scoring, results, reset) lives in quiz.js.
+  All quiz behavior (timer, scoring, results, reset) lives in Part 2 of script.js.
 -->
 <html lang="en">
 <head>
@@ -13,17 +13,22 @@
   <meta name="description" content="Test your knowledge of Web 3.0, blockchain, and digital privacy with a timed ten-question quiz.">
   <title>Quiz | Web 3.0 &amp; Digital Privacy</title>
   <link rel="stylesheet" href="style.css">
-  <!-- defer: run the script after the page's HTML has loaded -->
-  <script src="quiz.js" defer></script>
+  <!-- One JavaScript file for the whole site (menu, and the quiz on this page).
+       defer: run the script after the page's HTML has loaded -->
+  <script src="script.js" defer></script>
 </head>
-<body>
+<body class="quiz-page">
 
   <!-- Site header and main menu -->
   <header id="site-header">
     <div class="header-inner">
       <a class="site-name" href="index.html"><span class="logo-mark" aria-hidden="true">W3</span>Web 3.0 &amp; Digital Privacy</a>
+      <!-- Menu button: shown only on phones (see script.js and section 16 of style.css) -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>Menu
+      </button>
       <nav aria-label="Main menu">
-        <ul>
+        <ul id="main-menu">
           <li><a href="index.html">Home</a></li>
           <li><a href="topic1.html">Decentralization</a></li>
           <li><a href="topic2.html">Smart Contracts</a></li>
@@ -43,7 +48,7 @@
     </div>
   </div>
 
-  <div class="layout">
+  <div class="layout quiz-layout">
     <main class="content">
 
       <!-- Instructions shown before the quiz starts -->
@@ -63,7 +68,7 @@
         <button type="button" id="start-btn" class="btn btn-primary btn-large">Start Quiz</button>
       </section>
 
-      <!-- Results panel: filled in by quiz.js after the quiz is submitted -->
+      <!-- Results panel: filled in by script.js after the quiz is submitted -->
       <div id="results" class="results" aria-live="polite" hidden></div>
 
       <!-- The quiz form. Questions stay disabled until the Start button is clicked. -->
@@ -196,13 +201,13 @@
 
     </main>
 
-    <!-- Sidebar: timer and progress, updated by quiz.js -->
+    <!-- Sidebar: timer and progress, updated by script.js -->
     <aside class="sidebar">
       <div class="card quiz-status">
         <h3 class="timer-label">Time Remaining</h3>
         <p id="timer" class="timer" aria-live="off">15:00</p>
         <p class="status-line">Answered: <strong id="answered-count">0</strong> of 10</p>
-        <!-- Custom progress bar: quiz.js sets the fill width and aria-valuenow -->
+        <!-- Custom progress bar: script.js sets the fill width and aria-valuenow -->
         <div id="progress-bar" class="progress-track" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
           <div class="progress-fill"></div>
         </div>

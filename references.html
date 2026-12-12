@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  IT 3203 Class Project - Milestones #1 and #2 (updated for Milestone #2: Quiz added to menu)
+  IT 3203 Class Project - Milestones #1, #2 and #3 (Milestone #3: notes added to each reference, responsive menu and tables)
   Page: References and Learning Resources
 -->
 <html lang="en">
@@ -10,6 +10,8 @@
   <meta name="description" content="Sources and learning resources about Web 3.0, blockchain, and digital privacy.">
   <title>References | Web 3.0 &amp; Digital Privacy</title>
   <link rel="stylesheet" href="style.css">
+  <!-- One JavaScript file for the whole site (menu, and the quiz on quiz.html) -->
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -17,8 +19,12 @@
   <header id="site-header">
     <div class="header-inner">
       <a class="site-name" href="index.html"><span class="logo-mark" aria-hidden="true">W3</span>Web 3.0 &amp; Digital Privacy</a>
+      <!-- Menu button: shown only on phones (see script.js and section 16 of style.css) -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>Menu
+      </button>
       <nav aria-label="Main menu">
-        <ul>
+        <ul id="main-menu">
           <li><a href="index.html">Home</a></li>
           <li><a href="topic1.html">Decentralization</a></li>
           <li><a href="topic2.html">Smart Contracts</a></li>
@@ -42,105 +48,122 @@
     <main class="content">
 
       <h2>Research References</h2>
+      <p>Each source is followed by a short note on what it covers and where it is used on this site.</p>
       <ol class="reference-list">
         <li>
           Nakamoto, S. (2008). <em>Bitcoin: A peer-to-peer electronic cash system.</em>
           <a href="https://bitcoin.org/bitcoin.pdf">https://bitcoin.org/bitcoin.pdf</a>
+          <span class="ref-note">The original blockchain paper. Used to explain how a shared, append-only ledger works without a central authority.</span>
         </li>
         <li>
           Yaga, D., Mell, P., Roby, N., &amp; Scarfone, K. (2018). <em>Blockchain technology overview</em>
           (NISTIR 8202). National Institute of Standards and Technology.
           <a href="https://csrc.nist.gov/pubs/ir/8202/final">https://csrc.nist.gov/pubs/ir/8202/final</a>
+          <span class="ref-note">A neutral U.S. government overview of blockchain types, consensus models and limitations. Background for the blockchain definitions used on this site.</span>
         </li>
         <li>
           Ethereum Foundation. (n.d.). <em>What is Web3 and why is it important?</em> ethereum.org.
           <a href="https://ethereum.org/en/web3/">https://ethereum.org/en/web3/</a>
+          <span class="ref-note">Explains what Web3 means and how it differs from Web 1.0 and 2.0. Background for the Web 1.0, 2.0 and 3.0 comparison on the home page.</span>
         </li>
         <li>
           Ethereum Foundation. (n.d.). <em>Introduction to smart contracts.</em> ethereum.org.
           <a href="https://ethereum.org/en/smart-contracts/">https://ethereum.org/en/smart-contracts/</a>
+          <span class="ref-note">A beginner-level introduction to smart contracts. Background for the Smart Contracts page.</span>
         </li>
         <li>
           Ethereum Foundation. (n.d.). <em>Zero-knowledge proofs.</em> ethereum.org.
           <a href="https://ethereum.org/en/zero-knowledge-proofs/">https://ethereum.org/en/zero-knowledge-proofs/</a>
+          <span class="ref-note">Describes how zero-knowledge proofs can protect privacy on public blockchains. Supports quiz question 5.</span>
         </li>
         <li>
           World Wide Web Consortium. (2022). <em>Decentralized identifiers (DIDs) v1.0.</em>
           <a href="https://www.w3.org/TR/did-core/">https://www.w3.org/TR/did-core/</a>
+          <span class="ref-note">The official standard for self-owned digital identifiers. Used in the section on wallet-based identity.</span>
         </li>
         <li>
           World Wide Web Consortium. (n.d.). <em>Verifiable credentials data model v2.0.</em>
           <a href="https://www.w3.org/TR/vc-data-model-2.0/">https://www.w3.org/TR/vc-data-model-2.0/</a>
+          <span class="ref-note">The standard for sharing proofs about yourself, such as an age or a degree, without revealing the whole document.</span>
         </li>
         <li>
           OWASP Foundation. (n.d.). <em>OWASP smart contract top 10.</em>
           <a href="https://owasp.org/www-project-smart-contract-top-10/">https://owasp.org/www-project-smart-contract-top-10/</a>
+          <span class="ref-note">A security list of the most common smart contract flaws, including reentrancy. Source for the security risks on the Smart Contracts page.</span>
         </li>
         <li>
           European Union. (2016). <em>General Data Protection Regulation (GDPR), Article 17: Right to erasure.</em>
           <a href="https://gdpr-info.eu/art-17-gdpr/">https://gdpr-info.eu/art-17-gdpr/</a>
+          <span class="ref-note">The EU “right to be forgotten.” Shows why permanent blockchain records conflict with privacy law.</span>
         </li>
         <li>
           Goldwasser, S., Micali, S., &amp; Rackoff, C. (1989). The knowledge complexity of interactive
           proof systems. <em>SIAM Journal on Computing, 18</em>(1), 186&ndash;208.
+          <span class="ref-note">The academic paper that introduced zero-knowledge proofs. Cited for the history of the idea.</span>
         </li>
         <li>
           Ethereum Foundation. (n.d.). <em>The Merge.</em> ethereum.org.
           <a href="https://ethereum.org/roadmap/merge">https://ethereum.org/roadmap/merge</a>
+          <span class="ref-note">Explains Ethereum's 2022 switch from proof of work to proof of stake. Supports quiz question 3.</span>
         </li>
         <li>
           IPFS Documentation. (n.d.). <em>Content identifiers (CIDs).</em>
           <a href="https://docs.ipfs.tech/concepts/content-addressing/">https://docs.ipfs.tech/concepts/content-addressing/</a>
+          <span class="ref-note">Explains how IPFS finds files by their content hash (CID) instead of their location. Supports quiz question 2.</span>
         </li>
         <li>
           IPFS Documentation. (n.d.). <em>Privacy and encryption.</em>
           <a href="https://docs.ipfs.tech/concepts/privacy-and-encryption">https://docs.ipfs.tech/concepts/privacy-and-encryption</a>
+          <span class="ref-note">Warns that files on IPFS are public unless they are encrypted first. Source for the advice to encrypt before uploading.</span>
         </li>
         <li>
           European Data Protection Board. (2025). <em>Guidelines 02/2025 on processing of personal data
           through blockchain technologies.</em>
           <a href="https://www.edpb.europa.eu/our-work-tools/documents/public-consultations/2025/guidelines-022025-processing-personal-data_en">https://www.edpb.europa.eu/our-work-tools/documents/public-consultations/2025/guidelines-022025-processing-personal-data_en</a>
+          <span class="ref-note">Recent EU guidance on handling personal data on blockchains, such as keeping it off-chain. The most up-to-date source on the site.</span>
         </li>
       </ol>
 
       <h2>Learning Resources</h2>
-      <table>
-        <caption>Table 6. Recommended resources for further learning</caption>
-        <thead>
-          <tr>
-            <th scope="col">Resource</th>
-            <th scope="col">Type</th>
-            <th scope="col">Good for</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><a href="https://ethereum.org/en/learn/">ethereum.org Learn Hub</a></td>
-            <td>Tutorials</td>
-            <td>Beginner-friendly Web3 explanations</td>
-          </tr>
-          <tr>
-            <td><a href="https://solidproject.org/">Solid Project</a></td>
-            <td>Project site</td>
-            <td>Tim Berners-Lee's approach to user-owned data pods</td>
-          </tr>
-          <tr>
-            <td><a href="https://z.cash/learn/what-are-zk-snarks/">Zcash: What are zk-SNARKs?</a></td>
-            <td>Article</td>
-            <td>Understanding private transactions</td>
-          </tr>
-          <tr>
-            <td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API">MDN: Web Crypto API</a></td>
-            <td>Documentation</td>
-            <td>Cryptography in the browser for web developers</td>
-          </tr>
-          <tr>
-            <td><a href="https://www.eff.org/issues/privacy">Electronic Frontier Foundation: Privacy</a></td>
-            <td>Advocacy articles</td>
-            <td>Broader digital privacy issues</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>Table 6. Recommended resources for further learning</caption>
+          <thead>
+            <tr>
+              <th scope="col">Resource</th>
+              <th scope="col">Type</th>
+              <th scope="col">Good for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://ethereum.org/en/learn/">ethereum.org Learn Hub</a></td>
+              <td>Tutorials</td>
+              <td>Beginner-friendly Web3 explanations</td>
+            </tr>
+            <tr>
+              <td><a href="https://solidproject.org/">Solid Project</a></td>
+              <td>Project site</td>
+              <td>Tim Berners-Lee's approach to user-owned data pods</td>
+            </tr>
+            <tr>
+              <td><a href="https://z.cash/learn/what-are-zk-snarks/">Zcash: What are zk-SNARKs?</a></td>
+              <td>Article</td>
+              <td>Understanding private transactions</td>
+            </tr>
+            <tr>
+              <td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API">MDN: Web Crypto API</a></td>
+              <td>Documentation</td>
+              <td>Cryptography in the browser for web developers</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.eff.org/issues/privacy">Electronic Frontier Foundation: Privacy</a></td>
+              <td>Advocacy articles</td>
+              <td>Broader digital privacy issues</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2>Course Resources</h2>
       <ul>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  IT 3203 Class Project - Milestones #1 and #2 (updated for Milestone #2: Quiz added to menu)
+  IT 3203 Class Project - Milestones #1, #2 and #3 (Milestone #3: responsive menu and tables)
   Page: Topic 2 - Smart Contracts, Security, and Privacy Risks
 -->
 <html lang="en">
@@ -10,6 +10,8 @@
   <meta name="description" content="Security and privacy risks of smart contracts and public blockchains, and the tools that reduce them.">
   <title>Smart Contracts &amp; Privacy Risks | Web 3.0 &amp; Digital Privacy</title>
   <link rel="stylesheet" href="style.css">
+  <!-- One JavaScript file for the whole site (menu, and the quiz on quiz.html) -->
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -17,8 +19,12 @@
   <header id="site-header">
     <div class="header-inner">
       <a class="site-name" href="index.html"><span class="logo-mark" aria-hidden="true">W3</span>Web 3.0 &amp; Digital Privacy</a>
+      <!-- Menu button: shown only on phones (see script.js and section 16 of style.css) -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>Menu
+      </button>
       <nav aria-label="Main menu">
-        <ul>
+        <ul id="main-menu">
           <li><a href="index.html">Home</a></li>
           <li><a href="topic1.html">Decentralization</a></li>
           <li><a class="current" href="topic2.html">Smart Contracts</a></li>
@@ -69,37 +75,39 @@
         <li><strong>Phishing and malicious approvals:</strong> users are tricked into signing transactions that give away their tokens.</li>
       </ul>
 
-      <table>
-        <caption>Table 3. Well-known Web 3.0 security incidents</caption>
-        <thead>
-          <tr>
-            <th scope="col">Incident</th>
-            <th scope="col">Year</th>
-            <th scope="col">Cause</th>
-            <th scope="col">Lesson</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>The DAO</td>
-            <td>2016</td>
-            <td>Reentrancy bug in a smart contract</td>
-            <td>Code must be audited before it holds real value</td>
-          </tr>
-          <tr>
-            <td>Ronin Bridge</td>
-            <td>2022</td>
-            <td>Attackers gained control of validator private keys</td>
-            <td>"Decentralized" systems can still depend on a few keys</td>
-          </tr>
-          <tr>
-            <td>Wallet-drainer phishing</td>
-            <td>Ongoing</td>
-            <td>Fake sites ask users to sign harmful approvals</td>
-            <td>Users must understand what they are signing</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>Table 3. Well-known Web 3.0 security incidents</caption>
+          <thead>
+            <tr>
+              <th scope="col">Incident</th>
+              <th scope="col">Year</th>
+              <th scope="col">Cause</th>
+              <th scope="col">Lesson</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The DAO</td>
+              <td>2016</td>
+              <td>Reentrancy bug in a smart contract</td>
+              <td>Code must be audited before it holds real value</td>
+            </tr>
+            <tr>
+              <td>Ronin Bridge</td>
+              <td>2022</td>
+              <td>Attackers gained control of validator private keys</td>
+              <td>"Decentralized" systems can still depend on a few keys</td>
+            </tr>
+            <tr>
+              <td>Wallet-drainer phishing</td>
+              <td>Ongoing</td>
+              <td>Fake sites ask users to sign harmful approvals</td>
+              <td>Users must understand what they are signing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2 id="privacy">Privacy Risks of Public Ledgers</h2>
       <p>
@@ -131,33 +139,35 @@
         <li><strong>Hardware wallets:</strong> keep private keys offline and away from malware.</li>
       </ul>
 
-      <table>
-        <caption>Table 4. Privacy benefits and limitations of Web 3.0</caption>
-        <thead>
-          <tr>
-            <th scope="col">Potential Benefit</th>
-            <th scope="col">Related Limitation</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>No email or password needed to sign in</td>
-            <td>Wallet activity can be tracked across sites</td>
-          </tr>
-          <tr>
-            <td>No central database to breach</td>
-            <td>All transactions are public by default</td>
-          </tr>
-          <tr>
-            <td>Tamper-resistant records</td>
-            <td>Mistakes and personal data cannot be erased</td>
-          </tr>
-          <tr>
-            <td>User holds their own keys</td>
-            <td>Lost or stolen keys usually cannot be recovered</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>Table 4. Privacy benefits and limitations of Web 3.0</caption>
+          <thead>
+            <tr>
+              <th scope="col">Potential Benefit</th>
+              <th scope="col">Related Limitation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>No email or password needed to sign in</td>
+              <td>Wallet activity can be tracked across sites</td>
+            </tr>
+            <tr>
+              <td>No central database to breach</td>
+              <td>All transactions are public by default</td>
+            </tr>
+            <tr>
+              <td>Tamper-resistant records</td>
+              <td>Mistakes and personal data cannot be erased</td>
+            </tr>
+            <tr>
+              <td>User holds their own keys</td>
+              <td>Lost or stolen keys usually cannot be recovered</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2 id="design">Privacy by Design: Keeping Personal Data Off-Chain</h2>
       <p>

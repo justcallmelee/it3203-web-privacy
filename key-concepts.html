@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  IT 3203 Class Project - Milestones #1 and #2 (updated for Milestone #2: Quiz added to menu)
+  IT 3203 Class Project - Milestones #1, #2 and #3 (Milestone #3: responsive menu and tables)
   Page: Key Concepts - ten essential Web 3.0 concepts
 -->
 <html lang="en">
@@ -10,6 +10,8 @@
   <meta name="description" content="Ten key concepts for understanding Web 3.0 and digital privacy.">
   <title>Key Concepts | Web 3.0 &amp; Digital Privacy</title>
   <link rel="stylesheet" href="style.css">
+  <!-- One JavaScript file for the whole site (menu, and the quiz on quiz.html) -->
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -17,8 +19,12 @@
   <header id="site-header">
     <div class="header-inner">
       <a class="site-name" href="index.html"><span class="logo-mark" aria-hidden="true">W3</span>Web 3.0 &amp; Digital Privacy</a>
+      <!-- Menu button: shown only on phones (see script.js and section 16 of style.css) -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>Menu
+      </button>
       <nav aria-label="Main menu">
-        <ul>
+        <ul id="main-menu">
           <li><a href="index.html">Home</a></li>
           <li><a href="topic1.html">Decentralization</a></li>
           <li><a href="topic2.html">Smart Contracts</a></li>
@@ -144,28 +150,30 @@
         </p>
       </section>
 
-      <table>
-        <caption>Table 5. Concept quick reference</caption>
-        <thead>
-          <tr>
-            <th scope="col">Concept</th>
-            <th scope="col">One-line summary</th>
-            <th scope="col">Privacy impact</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Web 3.0</td><td>A user-owned, decentralized web</td><td>Mixed</td></tr>
-          <tr><td>Blockchain</td><td>Shared, tamper-evident ledger</td><td>Transparent by default</td></tr>
-          <tr><td>Decentralization</td><td>No single point of control</td><td>Fewer central breaches</td></tr>
-          <tr><td>Digital identity</td><td>User-held login and credentials</td><td>Less personal data shared</td></tr>
-          <tr><td>Smart contracts</td><td>Self-running code on a blockchain</td><td>Public and permanent</td></tr>
-          <tr><td>Data ownership</td><td>Control over your information</td><td>Not the same as privacy</td></tr>
-          <tr><td>Cryptography</td><td>Math that secures keys and data</td><td>Enables privacy tools</td></tr>
-          <tr><td>Zero-knowledge proofs</td><td>Prove a fact without revealing data</td><td>Strong privacy gain</td></tr>
-          <tr><td>Consensus</td><td>How nodes agree on the ledger</td><td>Keeps records tamper-resistant</td></tr>
-          <tr><td>Public/private keys</td><td>The pair that controls an account</td><td>Lost keys cannot be recovered</td></tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>Table 5. Concept quick reference</caption>
+          <thead>
+            <tr>
+              <th scope="col">Concept</th>
+              <th scope="col">One-line summary</th>
+              <th scope="col">Privacy impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Web 3.0</td><td>A user-owned, decentralized web</td><td>Mixed</td></tr>
+            <tr><td>Blockchain</td><td>Shared, tamper-evident ledger</td><td>Transparent by default</td></tr>
+            <tr><td>Decentralization</td><td>No single point of control</td><td>Fewer central breaches</td></tr>
+            <tr><td>Digital identity</td><td>User-held login and credentials</td><td>Less personal data shared</td></tr>
+            <tr><td>Smart contracts</td><td>Self-running code on a blockchain</td><td>Public and permanent</td></tr>
+            <tr><td>Data ownership</td><td>Control over your information</td><td>Not the same as privacy</td></tr>
+            <tr><td>Cryptography</td><td>Math that secures keys and data</td><td>Enables privacy tools</td></tr>
+            <tr><td>Zero-knowledge proofs</td><td>Prove a fact without revealing data</td><td>Strong privacy gain</td></tr>
+            <tr><td>Consensus</td><td>How nodes agree on the ledger</td><td>Keeps records tamper-resistant</td></tr>
+            <tr><td>Public/private keys</td><td>The pair that controls an account</td><td>Lost keys cannot be recovered</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <div class="page-nav">
         <a href="topic2.html">&larr; Topic 2: Smart Contracts</a>

@@ -1,7 +1,14 @@
 /* ==========================================================
    IT 3203 Project - Web 3.0 & Digital Privacy
-   Single site-wide stylesheet (Milestones #1 and #2)
+   Single site-wide stylesheet (Milestones #1, #2 and #3)
    Theme: "Midnight Violet", a dark indigo look with a single violet accent.
+   Milestone #3 changes (responsive and mobile design, section 16):
+   - mobile-friendly breakpoints at 1024px (tablet), 800px,
+     600px (phone) and 400px (small phone)
+   - collapsible "Menu" button on phones (with script.js)
+   - tables scroll sideways inside .table-scroll instead of
+     widening the page
+   - touch targets at least 44px tall on phones
    Milestone #2 changes:
    - toned-down effects (no glows or "lifting" hovers)
    - refactored shared rules and color variables
@@ -223,6 +230,32 @@ nav a {
 nav a:hover {
   background-color: var(--accent-soft);
   color: #ffffff;
+}
+
+/* Menu button for phones. It is hidden in the HTML and on wide
+   screens; script.js shows it and section 16 places it. */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-small);
+  background-color: var(--accent-soft);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Three-line "hamburger" icon drawn with a border and two shadows */
+.menu-icon {
+  width: 18px;
+  height: 2px;
+  background-color: currentColor;
+  box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor;
 }
 
 /* Highlights the page the visitor is currently on */
@@ -694,6 +727,14 @@ tbody tr:nth-child(even) {
   overflow-wrap: anywhere; /* long URLs wrap instead of overflowing */
 }
 
+/* Short comment under each reference */
+.ref-note {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
 /* ---------- 12. About page (flexbox profile) ---------- */
 .profile {
   display: flex;
@@ -783,7 +824,7 @@ tbody tr:nth-child(even) {
   min-width: 0;
 }
 
-/* Dim the questions until the quiz is started (class removed by quiz.js) */
+/* Dim the questions until the quiz is started (class removed by script.js) */
 .quiz-form.not-started .question {
   opacity: 0.5;
 }
@@ -897,7 +938,7 @@ tbody tr:nth-child(even) {
   border-color: var(--border-accent);
 }
 
-/* Added by quiz.js to the choice(s) the user picked */
+/* Added by script.js to the choice(s) the user picked */
 .option.selected {
   border-color: var(--accent);
   background-color: var(--accent-soft);
@@ -912,7 +953,7 @@ tbody tr:nth-child(even) {
   accent-color: var(--accent);
 }
 
-/* Colors added by quiz.js after grading */
+/* Colors added by script.js after grading */
 .question.is-correct {
   border-left-color: var(--success);
   background-color: var(--success-bg);
@@ -969,7 +1010,7 @@ tbody tr:nth-child(even) {
   font-size: 0.95rem;
 }
 
-/* Custom progress bar: a track with a violet fill whose width quiz.js sets */
+/* Custom progress bar: a track with a violet fill whose width script.js sets */
 .progress-track {
   height: 0.5rem;
   border-radius: 999px;
@@ -1029,7 +1070,7 @@ tbody tr:nth-child(even) {
   color: var(--danger);
 }
 
-/* Circular score ring. quiz.js sets its conic-gradient background. */
+/* Circular score ring. script.js sets its conic-gradient background. */
 .score-ring {
   display: grid;
   place-items: center;
@@ -1148,7 +1189,25 @@ footer a:hover {
   color: #ffffff;
 }
 
-/* ---------- 16. Basic small-screen fallback (full responsive work is Milestone #3) ---------- */
+/* ==========================================================
+   16. RESPONSIVE AND MOBILE DESIGN (Milestone #3)
+   Desktop-first: the rules above are for wide screens, and each
+   breakpoint below adjusts the layout for smaller screens.
+   The viewport meta tag in every page makes these work on phones.
+   ========================================================== */
+
+/* Tablet (1024px and below): narrower sidebar, smaller hero title */
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+}
+
+/* Small tablet (800px and below): one column, nothing pinned */
 @media (max-width: 800px) {
   .header-inner {
     justify-content: center;
@@ -1164,10 +1223,15 @@ footer a:hover {
     position: static;
   }
 
+  html {
+    scroll-padding-top: 1rem;
+  }
+
   .hero h1 {
     font-size: 2.3rem;
   }
 
+  /* The sidebar moves below the main content */
   .layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
@@ -1182,6 +1246,217 @@ footer a:hover {
     flex-direction: column;
     text-align: center;
   }
+
+  /* Quiz page: the sidebar drops below the questions, so the timer
+     and progress card becomes a bar fixed to the bottom of the
+     screen. The time left stays visible while answering. */
+  .quiz-page {
+    padding-bottom: 5.5rem; /* room so the bar never covers the footer */
+  }
+
+  .quiz-layout .quiz-status {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 1.25rem;
+    margin: 0;
+    padding: 0.55rem 1rem;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    background-color: rgba(10, 8, 24, 0.97);
+  }
+
+  .quiz-layout .quiz-status .timer-label {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    font-size: 0.7rem;
+  }
+
+  .quiz-layout .quiz-status .timer {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    font-size: 1.6rem;
+  }
+
+  .quiz-layout .quiz-status .status-line {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    text-align: right;
+    font-size: 0.85rem;
+  }
+
+  .quiz-layout .quiz-status .progress-track {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /* Tables keep a readable width and scroll inside their box */
+  .table-scroll table {
+    min-width: 520px;
+  }
+}
+
+/* Phone (600px and below) */
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  /* Site name on the left, Menu button on the right */
+  .header-inner {
+    justify-content: space-between;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .site-name {
+    font-size: 0.95rem;
+    gap: 0.45rem;
+  }
+
+  .menu-toggle {
+    padding: 0.45rem 0.75rem;
+  }
+
+  .menu-ready .menu-toggle {
+    display: inline-flex;
+  }
+
+  /* The menu is folded away until the button is pressed */
+  .menu-ready nav {
+    flex-basis: 100%;
+  }
+
+  .menu-ready nav ul {
+    display: none;
+  }
+
+  .menu-open nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.5rem 0 0.25rem;
+  }
+
+  /* Bigger touch targets (at least 44px tall) */
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0.9rem;
+    font-size: 1rem;
+  }
+
+  .btn,
+  .option {
+    min-height: 44px;
+  }
+
+  /* Buttons fill the width so they are easy to tap */
+  .hero-actions .btn,
+  .quiz-actions .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  .quiz-actions {
+    flex-wrap: wrap;
+  }
+
+  .hero-inner {
+    padding: 2.5rem 1.25rem 2rem;
+  }
+
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+
+  .hero-lead {
+    font-size: 1.05rem;
+  }
+
+  /* Stats become a 2 x 2 grid */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .hero-stats li,
+  .hero-stats li:first-child {
+    padding: 0;
+    border-left: none;
+  }
+
+  .layout {
+    padding: 1.25rem 0.85rem;
+  }
+
+  .content {
+    padding: 0.25rem 1rem 1.25rem;
+  }
+
+  .quiz-intro {
+    padding: 0.25rem 1.1rem 1.25rem;
+  }
+
+  .page-nav {
+    flex-direction: column;
+  }
+
+  th,
+  td {
+    padding: 0.55rem 0.65rem;
+  }
+}
+
+/* Small phone (400px and below) */
+@media (max-width: 400px) {
+  .header-inner {
+    column-gap: 0.5rem;
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+
+  .site-name {
+    font-size: 0.85rem;
+    gap: 0.35rem;
+  }
+
+  .logo-mark {
+    width: 1.7rem;
+    height: 1.7rem;
+    font-size: 0.75rem;
+  }
+
+  .menu-toggle {
+    gap: 0.4rem;
+    padding: 0.45rem 0.6rem;
+  }
+
+  .hero h1 {
+    font-size: 1.85rem;
+  }
+
+  .layout {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
 }
 
 /* Turn off smooth scrolling and transitions for visitors who prefer reduced motion */
@@ -1195,6 +1470,7 @@ footer a:hover {
   .option,
   .btn,
   .question,
+  .menu-toggle,
   .progress-fill {
     transition: none;
   }

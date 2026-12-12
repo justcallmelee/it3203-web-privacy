@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  IT 3203 Class Project - Milestones #1 and #2 (updated for Milestone #2: Quiz added to menu)
+  IT 3203 Class Project - Milestones #1, #2 and #3 (Milestone #3: responsive menu and tables)
   Page: Topic 1 - Decentralization, Blockchain, and Data Ownership
 -->
 <html lang="en">
@@ -10,6 +10,8 @@
   <meta name="description" content="How decentralization and blockchain technology change who owns and controls personal data.">
   <title>Decentralization &amp; Data Ownership | Web 3.0 &amp; Digital Privacy</title>
   <link rel="stylesheet" href="style.css">
+  <!-- One JavaScript file for the whole site (menu, and the quiz on quiz.html) -->
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -17,8 +19,12 @@
   <header id="site-header">
     <div class="header-inner">
       <a class="site-name" href="index.html"><span class="logo-mark" aria-hidden="true">W3</span>Web 3.0 &amp; Digital Privacy</a>
+      <!-- Menu button: shown only on phones (see script.js and section 16 of style.css) -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>Menu
+      </button>
       <nav aria-label="Main menu">
-        <ul>
+        <ul id="main-menu">
           <li><a href="index.html">Home</a></li>
           <li><a class="current" href="topic1.html">Decentralization</a></li>
           <li><a href="topic2.html">Smart Contracts</a></li>
@@ -103,43 +109,45 @@
         such as being over 21 or holding a degree, without revealing the full document behind it.
       </p>
 
-      <table>
-        <caption>Table 1. Comparing data control in Web 2.0 and Web 3.0</caption>
-        <thead>
-          <tr>
-            <th scope="col">Feature</th>
-            <th scope="col">Web 2.0 (Centralized)</th>
-            <th scope="col">Web 3.0 (Decentralized)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Where data is stored</td>
-            <td>Company-owned servers</td>
-            <td>Distributed across network nodes</td>
-          </tr>
-          <tr>
-            <td>Login method</td>
-            <td>Username, password, email</td>
-            <td>Cryptographic wallet and keys</td>
-          </tr>
-          <tr>
-            <td>Who controls the account</td>
-            <td>The platform</td>
-            <td>The key holder</td>
-          </tr>
-          <tr>
-            <td>Data portability</td>
-            <td>Limited; depends on the platform</td>
-            <td>Same identity works across apps</td>
-          </tr>
-          <tr>
-            <td>Account recovery</td>
-            <td>"Forgot password" reset</td>
-            <td>Often impossible if keys are lost</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>Table 1. Comparing data control in Web 2.0 and Web 3.0</caption>
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">Web 2.0 (Centralized)</th>
+              <th scope="col">Web 3.0 (Decentralized)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Where data is stored</td>
+              <td>Company-owned servers</td>
+              <td>Distributed across network nodes</td>
+            </tr>
+            <tr>
+              <td>Login method</td>
+              <td>Username, password, email</td>
+              <td>Cryptographic wallet and keys</td>
+            </tr>
+            <tr>
+              <td>Who controls the account</td>
+              <td>The platform</td>
+              <td>The key holder</td>
+            </tr>
+            <tr>
+              <td>Data portability</td>
+              <td>Limited; depends on the platform</td>
+              <td>Same identity works across apps</td>
+            </tr>
+            <tr>
+              <td>Account recovery</td>
+              <td>"Forgot password" reset</td>
+              <td>Often impossible if keys are lost</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2 id="storage">Decentralized Storage: Where the Files Live</h2>
       <p>
@@ -155,33 +163,35 @@
         too, so users can be sure they received exactly the file they asked for.
       </p>
 
-      <table>
-        <caption>Table 2. Location addressing versus content addressing</caption>
-        <thead>
-          <tr>
-            <th scope="col">Question</th>
-            <th scope="col">Traditional web (location)</th>
-            <th scope="col">IPFS (content)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>How is a file found?</td>
-            <td>By server address and path (URL)</td>
-            <td>By a CID made from the file's hash</td>
-          </tr>
-          <tr>
-            <td>Who can serve it?</td>
-            <td>Only the server that hosts it</td>
-            <td>Any node that has a copy</td>
-          </tr>
-          <tr>
-            <td>Can it be silently changed?</td>
-            <td>Yes, the owner can replace it</td>
-            <td>No, a changed file gets a new CID</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>Table 2. Location addressing versus content addressing</caption>
+          <thead>
+            <tr>
+              <th scope="col">Question</th>
+              <th scope="col">Traditional web (location)</th>
+              <th scope="col">IPFS (content)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>How is a file found?</td>
+              <td>By server address and path (URL)</td>
+              <td>By a CID made from the file's hash</td>
+            </tr>
+            <tr>
+              <td>Who can serve it?</td>
+              <td>Only the server that hosts it</td>
+              <td>Any node that has a copy</td>
+            </tr>
+            <tr>
+              <td>Can it be silently changed?</td>
+              <td>Yes, the owner can replace it</td>
+              <td>No, a changed file gets a new CID</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <div class="callout warning">
         <strong>Privacy note:</strong> the IPFS documentation explains that all content on the

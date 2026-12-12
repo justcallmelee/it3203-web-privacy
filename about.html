@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  IT 3203 Class Project - Milestones #1 and #2 (updated for Milestone #2: Quiz added to menu)
+  IT 3203 Class Project - Milestones #1, #2 and #3 (Milestone #3: responsive menu and tables)
   Page: About - author mini resume and project introduction
 -->
 <html lang="en">
@@ -10,6 +10,8 @@
   <meta name="description" content="About the author and the IT 3203 Web 3.0 and Digital Privacy project.">
   <title>About | Web 3.0 &amp; Digital Privacy</title>
   <link rel="stylesheet" href="style.css">
+  <!-- One JavaScript file for the whole site (menu, and the quiz on quiz.html) -->
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -17,8 +19,12 @@
   <header id="site-header">
     <div class="header-inner">
       <a class="site-name" href="index.html"><span class="logo-mark" aria-hidden="true">W3</span>Web 3.0 &amp; Digital Privacy</a>
+      <!-- Menu button: shown only on phones (see script.js and section 16 of style.css) -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>Menu
+      </button>
       <nav aria-label="Main menu">
-        <ul>
+        <ul id="main-menu">
           <li><a href="index.html">Home</a></li>
           <li><a href="topic1.html">Decentralization</a></li>
           <li><a href="topic2.html">Smart Contracts</a></li>
@@ -62,21 +68,23 @@
       </ul>
 
       <h2>Skills</h2>
-      <table>
-        <caption>Table 7. Technical skills</caption>
-        <thead>
-          <tr>
-            <th scope="col">Area</th>
-            <th scope="col">Skills</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Web development</td><td>HTML5, CSS3, JavaScript (learning)</td></tr>
-          <tr><td>Programming</td><td>SQL</td></tr>
-          <tr><td>Tools</td><td>Git, GitHub Pages, VS Code</td></tr>
-          <tr><td>Other</td><td>Microsoft Office (Word, Excel, PowerPoint)</td></tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>Table 7. Technical skills</caption>
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">Skills</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Web development</td><td>HTML5, CSS3, JavaScript (learning)</td></tr>
+            <tr><td>Programming</td><td>SQL</td></tr>
+            <tr><td>Tools</td><td>Git, GitHub Pages, VS Code</td></tr>
+            <tr><td>Other</td><td>Microsoft Office (Word, Excel, PowerPoint)</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2>Career Goals</h2>
       <p>
